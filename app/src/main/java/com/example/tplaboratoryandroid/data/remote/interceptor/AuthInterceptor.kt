@@ -30,6 +30,10 @@ class AuthInterceptor(
             }
         }
 
-        return chain.proceed(builder.build())
+        val response = chain.proceed(builder.build())
+        if (requiresAuth && response.code == 401) {
+            runBlocking { authPreferences.clearSession() }
+        }
+        return response
     }
 }
