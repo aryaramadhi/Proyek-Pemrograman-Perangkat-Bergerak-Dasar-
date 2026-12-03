@@ -26,28 +26,17 @@ import com.example.tplaboratoryandroid.core.designsystem.component.LoadingIndica
 import com.example.tplaboratoryandroid.core.designsystem.theme.TPLaboratoryTheme
 import com.example.tplaboratoryandroid.core.designsystem.theme.TpSpacing
 import com.example.tplaboratoryandroid.feature.admin.component.AdminConfirmDialog
-import com.example.tplaboratoryandroid.feature.admin.component.AdminDropdownField
 import com.example.tplaboratoryandroid.feature.admin.component.AdminFormActions
 import com.example.tplaboratoryandroid.feature.admin.component.AdminFormErrorBanner
-
-private val PUBLICATION_TYPES = listOf(
-    "Publikasi Jurnal",
-    "Prosiding Konferensi",
-    "Hibah Penelitian",
-    "Buku / Monograf",
-    "Lainnya"
-)
 
 @Composable
 fun AdminPublicationFormScreen(
     uiState: AdminPublicationFormUiState,
     onTitleChange: (String) -> Unit,
-    onTypeChange: (String) -> Unit,
     onAuthorChange: (String) -> Unit,
     onJournalChange: (String) -> Unit,
     onYearChange: (String) -> Unit,
     onExternalLinkChange: (String) -> Unit,
-    onDescriptionChange: (String) -> Unit,
     onSubmit: () -> Unit,
     onDelete: () -> Unit,
     onCancel: () -> Unit,
@@ -95,14 +84,6 @@ fun AdminPublicationFormScreen(
             enabled = !uiState.isSubmitting
         )
 
-        AdminDropdownField(
-            label = "Jenis",
-            selectedValue = uiState.type,
-            options = PUBLICATION_TYPES,
-            onOptionSelected = onTypeChange,
-            enabled = !uiState.isSubmitting
-        )
-
         AppTextField(
             value = uiState.author,
             onValueChange = onAuthorChange,
@@ -114,7 +95,7 @@ fun AdminPublicationFormScreen(
         AppTextField(
             value = uiState.journalOrScheme,
             onValueChange = onJournalChange,
-            label = "Nama Jurnal / Skema",
+            label = "Nama Jurnal",
             placeholder = "Masukkan nama jurnal",
             enabled = !uiState.isSubmitting
         )
@@ -137,17 +118,6 @@ fun AdminPublicationFormScreen(
             errorMessage = uiState.externalLinkError,
             enabled = !uiState.isSubmitting,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri)
-        )
-
-        AppTextField(
-            value = uiState.description,
-            onValueChange = onDescriptionChange,
-            label = "Deskripsi Pencapaian (Opsional)",
-            placeholder = "Ringkasan publikasi atau hibah...",
-            enabled = !uiState.isSubmitting,
-            singleLine = false,
-            minLines = 3,
-            maxLines = 8
         )
 
         val bottomErrorSummary = uiState.generalError ?: listOfNotNull(
@@ -192,12 +162,10 @@ private fun AdminPublicationFormScreenPreview() {
         AdminPublicationFormScreen(
             uiState = AdminPublicationFormUiState(),
             onTitleChange = {},
-            onTypeChange = {},
             onAuthorChange = {},
             onJournalChange = {},
             onYearChange = {},
             onExternalLinkChange = {},
-            onDescriptionChange = {},
             onSubmit = {},
             onDelete = {},
             onCancel = {},

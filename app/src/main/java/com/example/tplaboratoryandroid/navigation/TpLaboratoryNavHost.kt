@@ -486,12 +486,10 @@ fun TpLaboratoryApp(
                     AdminPublicationFormScreen(
                         uiState = uiState,
                         onTitleChange = viewModel::onTitleChange,
-                        onTypeChange = viewModel::onTypeChange,
                         onAuthorChange = viewModel::onAuthorChange,
                         onJournalChange = viewModel::onJournalChange,
                         onYearChange = viewModel::onYearChange,
                         onExternalLinkChange = viewModel::onExternalLinkChange,
-                        onDescriptionChange = viewModel::onDescriptionChange,
                         onSubmit = viewModel::submit,
                         onDelete = viewModel::delete,
                         onCancel = ::navigateBack,
@@ -515,12 +513,10 @@ fun TpLaboratoryApp(
                     AdminPublicationFormScreen(
                         uiState = uiState,
                         onTitleChange = viewModel::onTitleChange,
-                        onTypeChange = viewModel::onTypeChange,
                         onAuthorChange = viewModel::onAuthorChange,
                         onJournalChange = viewModel::onJournalChange,
                         onYearChange = viewModel::onYearChange,
                         onExternalLinkChange = viewModel::onExternalLinkChange,
-                        onDescriptionChange = viewModel::onDescriptionChange,
                         onSubmit = viewModel::submit,
                         onDelete = viewModel::delete,
                         onCancel = ::navigateBack,
@@ -560,7 +556,6 @@ fun TpLaboratoryApp(
                         onTitleChange = viewModel::onTitleChange,
                         onAuthorChange = viewModel::onAuthorChange,
                         onReleaseDateChange = viewModel::onReleaseDateChange,
-                        onTopicChange = viewModel::onTopicChange,
                         onContentChange = viewModel::onContentChange,
                         onInsertMarker = viewModel::insertSupportingImageMarker,
                         onMainImageSelected = viewModel::onMainImageSelected,
@@ -594,7 +589,6 @@ fun TpLaboratoryApp(
                         onTitleChange = viewModel::onTitleChange,
                         onAuthorChange = viewModel::onAuthorChange,
                         onReleaseDateChange = viewModel::onReleaseDateChange,
-                        onTopicChange = viewModel::onTopicChange,
                         onContentChange = viewModel::onContentChange,
                         onInsertMarker = viewModel::insertSupportingImageMarker,
                         onMainImageSelected = viewModel::onMainImageSelected,
@@ -796,8 +790,8 @@ private fun resolveScreenChrome(route: String): ScreenChrome = when {
         title = "Masuk",
         topBarStyle = AppTopBarStyle.StandardLight,
         showBackButton = true,
-        showBottomBar = false,
-        selectedTab = null
+        showBottomBar = true,
+        selectedTab = TopLevelDestination.AKUN
     )
     route == AppRoutes.ADMIN_RESEARCH -> ScreenChrome(
         title = "Kelola Riset",

@@ -115,30 +115,13 @@ fun AdminProfileScreen(
                     textAlign = TextAlign.Center
                 )
 
-                if (!admin.fullName.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(TpSpacing.Xs))
-                    Text(
-                        text = admin.fullName,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TpColors.TextSecondary,
-                        textAlign = TextAlign.Center
-                    )
-                }
-
                 Spacer(modifier = Modifier.height(TpSpacing.Md))
 
-                Row(horizontalArrangement = Arrangement.spacedBy(TpSpacing.Sm)) {
-                    AppChip(
-                        label = admin.role?.takeIf { it.isNotBlank() } ?: "Administrator",
-                        selected = true,
-                        tone = AppChipTone.Cream
-                    )
-                    AppChip(
-                        label = if (admin.accessEnabled) "Akses Aktif" else "Nonaktif",
-                        selected = true,
-                        tone = AppChipTone.Neutral
-                    )
-                }
+                AppChip(
+                    label = admin.role?.takeIf { it.isNotBlank() } ?: "Administrator",
+                    selected = true,
+                    tone = AppChipTone.Cream
+                )
             }
         }
 

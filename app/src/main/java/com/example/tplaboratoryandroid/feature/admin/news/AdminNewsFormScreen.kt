@@ -45,7 +45,6 @@ fun AdminNewsFormScreen(
     onTitleChange: (String) -> Unit,
     onAuthorChange: (String) -> Unit,
     onReleaseDateChange: (String) -> Unit,
-    onTopicChange: (String) -> Unit,
     onContentChange: (String) -> Unit,
     onInsertMarker: () -> Unit,
     onMainImageSelected: (UploadFilePart) -> Unit,
@@ -155,14 +154,6 @@ fun AdminNewsFormScreen(
             enabled = !uiState.isSubmitting
         )
 
-        AppTextField(
-            value = uiState.topic,
-            onValueChange = onTopicChange,
-            label = "Topik Utama (Opsional)",
-            placeholder = "Contoh: Energi Terbarukan",
-            enabled = !uiState.isSubmitting
-        )
-
         AdminFilePickerSlot(
             label = if (uiState.isEditMode) "Gambar berita" else "Gambar utama",
             selectedFileName = uiState.selectedMainImage?.fileName,
@@ -247,7 +238,6 @@ private fun AdminNewsFormScreenPreview() {
             onTitleChange = {},
             onAuthorChange = {},
             onReleaseDateChange = {},
-            onTopicChange = {},
             onContentChange = {},
             onInsertMarker = {},
             onMainImageSelected = {},

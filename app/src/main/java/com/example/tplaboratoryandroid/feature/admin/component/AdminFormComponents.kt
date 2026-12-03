@@ -315,14 +315,20 @@ fun AdminFilePickerSlot(
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = TpColors.PrimaryBronze
                     )
-                    Text(
-                        text = selectedFileName?.takeIf { it.isNotBlank() }
-                            ?: if (!existingRemoteUrl.isNullOrBlank()) "File saat ini tersimpan" else "Belum ada file dipilih",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TpColors.TextSecondary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    val slotSubtitle = when {
+                        !selectedFileName.isNullOrBlank() -> selectedFileName
+                        existingRemoteUrl.isNullOrBlank() -> "Belum ada file dipilih"
+                        else -> null
+                    }
+                    if (slotSubtitle != null) {
+                        Text(
+                            text = slotSubtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TpColors.TextSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
                 Icon(
                     imageVector = Icons.Outlined.Add,
@@ -454,11 +460,6 @@ fun AdminSupportingImagesGroup(
             onPickClick = onPickImage2,
             enabled = enabled,
             onRemoveSelected = onClearPair
-        )
-        Text(
-            text = "Gambar pendukung wajib diisi berpasangan (keduanya diisi atau keduanya kosong). Format JPEG/PNG/WEBP maksimal 2MB.",
-            style = MaterialTheme.typography.labelSmall,
-            color = TpColors.TextSecondary
         )
         if (!errorMessage.isNullOrBlank()) {
             Text(
