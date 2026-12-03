@@ -27,23 +27,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.tplaboratoryandroid.core.designsystem.component.AppCard
-import com.example.tplaboratoryandroid.core.designsystem.component.AppChip
-import com.example.tplaboratoryandroid.core.designsystem.component.AppChipTone
 import com.example.tplaboratoryandroid.core.designsystem.component.PrimaryButton
-import com.example.tplaboratoryandroid.core.designsystem.component.SecondaryButton
 import com.example.tplaboratoryandroid.core.designsystem.theme.TPLaboratoryTheme
 import com.example.tplaboratoryandroid.core.designsystem.theme.TpColors
 import com.example.tplaboratoryandroid.core.designsystem.theme.TpSpacing
 
 @Composable
 fun GuestAccountScreen(
-    uiState: AccountUiState,
+    statusMessage: String?,
     onNavigateToLogin: () -> Unit,
-    onLogout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val session = uiState.session
-
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -85,48 +79,26 @@ fun GuestAccountScreen(
 
                 Spacer(modifier = Modifier.height(TpSpacing.Lg))
 
-                if (session == null) {
-                    Text(
-                        text = "Selamat datang",
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = TpColors.TextPrimary,
-                        textAlign = TextAlign.Center
-                    )
-                    Spacer(modifier = Modifier.height(TpSpacing.Sm))
-                    Text(
-                        text = "Masuk untuk mengakses akun TP Laboratory.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TpColors.TextSecondary,
-                        textAlign = TextAlign.Center
-                    )
-                } else {
-                    Text(
-                        text = session.admin.email,
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = TpColors.TextPrimary,
-                        textAlign = TextAlign.Center
-                    )
-                    Spacer(modifier = Modifier.height(TpSpacing.Md))
-                    AppChip(
-                        label = session.admin.role?.takeIf { it.isNotBlank() } ?: "Administrator",
-                        selected = true,
-                        tone = AppChipTone.Cream
-                    )
-                    Spacer(modifier = Modifier.height(TpSpacing.Md))
-                    Text(
-                        text = "Sesi admin aktif tersimpan. Fitur manajemen konten administrator akan tersedia pada tahap berikutnya.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TpColors.TextSecondary,
-                        textAlign = TextAlign.Center
-                    )
-                }
+                Text(
+                    text = "Selamat datang",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = TpColors.TextPrimary,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(TpSpacing.Sm))
+                Text(
+                    text = "Masuk untuk mengakses akun TP Laboratory.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TpColors.TextSecondary,
+                    textAlign = TextAlign.Center
+                )
             }
         }
 
-        if (!uiState.statusMessage.isNullOrBlank()) {
+        if (!statusMessage.isNullOrBlank()) {
             Spacer(modifier = Modifier.height(TpSpacing.Md))
             Text(
-                text = uiState.statusMessage,
+                text = statusMessage,
                 style = MaterialTheme.typography.bodySmall,
                 color = TpColors.Error,
                 textAlign = TextAlign.Center,
@@ -140,20 +112,11 @@ fun GuestAccountScreen(
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
-            if (session == null) {
-                PrimaryButton(
-                    text = "Masuk",
-                    onClick = onNavigateToLogin,
-                    modifier = Modifier.widthIn(min = 160.dp)
-                )
-            } else {
-                SecondaryButton(
-                    text = if (uiState.isLoggingOut) "Keluar..." else "Keluar",
-                    onClick = onLogout,
-                    enabled = !uiState.isLoggingOut,
-                    modifier = Modifier.widthIn(min = 160.dp)
-                )
-            }
+            PrimaryButton(
+                text = "Masuk",
+                onClick = onNavigateToLogin,
+                modifier = Modifier.widthIn(min = 160.dp)
+            )
         }
     }
 }
@@ -163,9 +126,8 @@ fun GuestAccountScreen(
 private fun GuestAccountScreenPreview() {
     TPLaboratoryTheme {
         GuestAccountScreen(
-            uiState = AccountUiState(),
-            onNavigateToLogin = {},
-            onLogout = {}
+            statusMessage = null,
+            onNavigateToLogin = {}
         )
     }
 }
