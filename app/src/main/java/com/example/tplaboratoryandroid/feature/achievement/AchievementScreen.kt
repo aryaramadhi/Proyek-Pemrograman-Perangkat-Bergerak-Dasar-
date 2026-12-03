@@ -178,18 +178,6 @@ private fun AchievementCardItem(
                 style = MaterialTheme.typography.headlineMedium,
                 color = TpColors.PrimaryBronze
             )
-            val subtitle = listOfNotNull(
-                achievement.organizer?.takeIf { it.isNotBlank() },
-                achievement.level?.takeIf { it.isNotBlank() }
-            ).joinToString(" | ")
-            if (subtitle.isNotBlank()) {
-                Spacer(modifier = Modifier.height(TpSpacing.Xs))
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = TpColors.TextSecondary
-                )
-            }
             val cleanDescription = ContentBodyParser.stripInlineMarkers(achievement.description)
             if (cleanDescription.isNotBlank()) {
                 Spacer(modifier = Modifier.height(TpSpacing.Sm))

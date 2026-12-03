@@ -100,7 +100,7 @@ fun LoginScreen(
                 value = uiState.email,
                 onValueChange = onEmailChange,
                 label = "Email",
-                placeholder = "email@example.com",
+                placeholder = "nama@gmail.com",
                 errorMessage = uiState.emailError,
                 enabled = !uiState.isSubmitting,
                 keyboardOptions = KeyboardOptions(
@@ -118,7 +118,7 @@ fun LoginScreen(
                 value = uiState.password,
                 onValueChange = onPasswordChange,
                 label = "Kata sandi",
-                placeholder = "Masukkan kata sandi",
+                placeholder = "********",
                 errorMessage = uiState.passwordError,
                 enabled = !uiState.isSubmitting,
                 isPassword = true,

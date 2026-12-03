@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.tplaboratoryandroid.core.designsystem.component.AppChipTone
 import com.example.tplaboratoryandroid.core.designsystem.component.EmptyState
 import com.example.tplaboratoryandroid.core.designsystem.component.ErrorState
 import com.example.tplaboratoryandroid.core.designsystem.component.LoadingIndicator
@@ -24,7 +23,6 @@ fun ResearchDetailScreen(
     val project = uiState.project
     when {
         project != null -> {
-            val isFinished = project.status.equals("Selesai", ignoreCase = true)
             ArticleDetailContent(
                 title = project.title,
                 mainImageUrl = project.mainImageUrl,
@@ -35,8 +33,6 @@ fun ResearchDetailScreen(
                 supportingImage2Url = project.supportingImage2Url,
                 backButtonLabel = "Kembali ke Katalog Riset",
                 onBackClick = onNavigateBack,
-                badgeLabel = project.status.takeIf { it.isNotBlank() },
-                badgeTone = if (isFinished) AppChipTone.Cream else AppChipTone.Neutral,
                 modifier = modifier
             )
         }

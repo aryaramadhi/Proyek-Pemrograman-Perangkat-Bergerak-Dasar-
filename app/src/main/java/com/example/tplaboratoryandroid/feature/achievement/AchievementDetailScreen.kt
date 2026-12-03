@@ -2,21 +2,17 @@ package com.example.tplaboratoryandroid.feature.achievement
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.tplaboratoryandroid.core.designsystem.component.AppChipTone
 import com.example.tplaboratoryandroid.core.designsystem.component.EmptyState
 import com.example.tplaboratoryandroid.core.designsystem.component.ErrorState
 import com.example.tplaboratoryandroid.core.designsystem.component.LoadingIndicator
 import com.example.tplaboratoryandroid.core.designsystem.theme.TPLaboratoryTheme
 import com.example.tplaboratoryandroid.core.network.ImageUrlNormalizer
 import com.example.tplaboratoryandroid.core.ui.component.ArticleDetailContent
-import com.example.tplaboratoryandroid.core.ui.component.DetailMetadataItem
 import com.example.tplaboratoryandroid.core.util.DateFormatters
 
 @Composable
@@ -31,11 +27,6 @@ fun AchievementDetailScreen(
 
     when {
         achievement != null -> {
-            val extraMetadata = buildList {
-                achievement.organizer?.takeIf { it.isNotBlank() }?.let { organizer ->
-                    add(DetailMetadataItem(Icons.Outlined.EmojiEvents, "Penyelenggara: $organizer"))
-                }
-            }
             val normalizedDocUrl = ImageUrlNormalizer.normalize(achievement.proofDocumentUrl)
 
             ArticleDetailContent(
@@ -49,9 +40,6 @@ fun AchievementDetailScreen(
                 supportingImage2Url = achievement.supportingImage2Url,
                 backButtonLabel = "Kembali ke Prestasi & Pencapaian",
                 onBackClick = onNavigateBack,
-                badgeLabel = achievement.level?.takeIf { it.isNotBlank() },
-                badgeTone = AppChipTone.Cream,
-                extraMetadata = extraMetadata,
                 documentButtonLabel = if (normalizedDocUrl != null) "Lihat Dokumentasi Bukti" else null,
                 onOpenDocument = normalizedDocUrl?.let { url ->
                     { runCatching { uriHandler.openUri(url) } }

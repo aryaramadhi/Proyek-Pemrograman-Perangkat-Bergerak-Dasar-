@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.tplaboratoryandroid.core.designsystem.component.AppChipTone
 import com.example.tplaboratoryandroid.core.designsystem.component.EmptyState
 import com.example.tplaboratoryandroid.core.designsystem.component.ErrorState
 import com.example.tplaboratoryandroid.core.designsystem.component.LoadingIndicator
@@ -34,8 +33,6 @@ fun NewsDetailScreen(
                 supportingImage2Url = article.supportingImage2Url,
                 backButtonLabel = "Kembali ke Berita",
                 onBackClick = onNavigateBack,
-                badgeLabel = article.topic?.takeIf { it.isNotBlank() },
-                badgeTone = AppChipTone.Cream,
                 modifier = modifier
             )
         }

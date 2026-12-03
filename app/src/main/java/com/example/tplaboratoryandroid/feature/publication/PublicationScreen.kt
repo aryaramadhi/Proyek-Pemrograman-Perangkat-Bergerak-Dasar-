@@ -1,6 +1,7 @@
 package com.example.tplaboratoryandroid.feature.publication
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,10 +29,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.example.tplaboratoryandroid.R
 import com.example.tplaboratoryandroid.core.designsystem.component.AppCard
 import com.example.tplaboratoryandroid.core.designsystem.component.AppChip
 import com.example.tplaboratoryandroid.core.designsystem.component.AppChipTone
@@ -74,6 +79,17 @@ fun PublicationScreen(
                     text = "Telusuri publikasi menurut tahun.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = TpColors.TextSecondary
+                )
+                Spacer(modifier = Modifier.height(TpSpacing.Lg))
+                AsyncImage(
+                    model = R.drawable.hero_slide_3,
+                    contentDescription = "Publikasi TP Laboratory",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(176.dp)
+                        .clip(RoundedCornerShape(TpCornerRadius.Card))
+                        .background(TpColors.SurfaceCard)
                 )
             }
         }
@@ -171,11 +187,6 @@ private fun PublicationYearAccordion(
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = TpColors.TextPrimary,
                     modifier = Modifier.weight(1f)
-                )
-                Text(
-                    text = "${group.items.size} item",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = TpColors.TextSecondary
                 )
             }
 
