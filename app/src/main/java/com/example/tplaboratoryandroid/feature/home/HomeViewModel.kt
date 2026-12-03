@@ -21,7 +21,6 @@ data class HomeUiState(
     val researchItems: List<ResearchProject> = emptyList(),
     val newsItems: List<NewsArticle> = emptyList(),
     val achievementItems: List<Achievement> = emptyList(),
-    val heroImageUrls: List<String> = emptyList(),
     val isLoading: Boolean = true,
     val errorMessage: String? = null
 ) {
@@ -45,17 +44,10 @@ class HomeViewModel(
         isRefreshing,
         errorMessage
     ) { research, news, achievements, loading, error ->
-        val heroUrls = buildList {
-            research.mapNotNull { it.mainImageUrl?.takeIf(String::isNotBlank) }.take(2).forEach(::add)
-            news.mapNotNull { it.mainImageUrl?.takeIf(String::isNotBlank) }.take(2).forEach(::add)
-            achievements.mapNotNull { it.mainImageUrl?.takeIf(String::isNotBlank) }.take(1).forEach(::add)
-        }.distinct()
-
         HomeUiState(
             researchItems = research.take(2),
             newsItems = news.take(2),
             achievementItems = achievements.take(5),
-            heroImageUrls = heroUrls,
             isLoading = loading,
             errorMessage = error
         )

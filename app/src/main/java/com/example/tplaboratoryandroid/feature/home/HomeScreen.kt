@@ -1,5 +1,6 @@
 package com.example.tplaboratoryandroid.feature.home
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,11 +32,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.example.tplaboratoryandroid.R
 import com.example.tplaboratoryandroid.core.designsystem.component.AppCard
 import com.example.tplaboratoryandroid.core.designsystem.component.AppChip
 import com.example.tplaboratoryandroid.core.designsystem.component.AppChipTone
@@ -52,6 +56,14 @@ import com.example.tplaboratoryandroid.core.util.DateFormatters
 import com.example.tplaboratoryandroid.domain.model.Achievement
 import com.example.tplaboratoryandroid.domain.model.NewsArticle
 import com.example.tplaboratoryandroid.domain.model.ResearchProject
+
+@DrawableRes
+internal val HOME_HERO_SLIDES: List<Int> = listOf(
+    R.drawable.hero_slide_1,
+    R.drawable.hero_slide_2,
+    R.drawable.hero_slide_3,
+    R.drawable.hero_slide_4
+)
 
 @Composable
 fun HomeScreen(
@@ -71,7 +83,7 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(TpSpacing.Xl)
     ) {
         item(key = "hero") {
-            HomeHeroSection(heroImageUrls = uiState.heroImageUrls)
+            HomeHeroSection(heroSlideResIds = HOME_HERO_SLIDES)
         }
 
         if (uiState.isLoading && !uiState.hasAnyContent) {
@@ -124,7 +136,7 @@ fun HomeScreen(
 }
 
 @Composable
-private fun HomeHeroSection(heroImageUrls: List<String>) {
+private fun HomeHeroSection(heroSlideResIds: List<Int>) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -138,42 +150,40 @@ private fun HomeHeroSection(heroImageUrls: List<String>) {
             textAlign = TextAlign.Center
         )
 
-        if (heroImageUrls.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(TpSpacing.Xl))
-            val pagerState = rememberPagerState(pageCount = { heroImageUrls.size })
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.fillMaxWidth()
-            ) { page ->
-                TpRemoteImage(
-                    imageUrl = heroImageUrls[page],
-                    contentDescription = "Dokumentasi TP Laboratory ${page + 1}",
-                    shape = RoundedCornerShape(TpCornerRadius.Card),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(16f / 10f)
-                )
-            }
+        Spacer(modifier = Modifier.height(TpSpacing.Xl))
+        val pagerState = rememberPagerState(pageCount = { heroSlideResIds.size })
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.fillMaxWidth()
+        ) { page ->
+            AsyncImage(
+                model = heroSlideResIds[page],
+                contentDescription = "Dokumentasi TP Laboratory ${page + 1}",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(230.dp)
+                    .clip(RoundedCornerShape(TpCornerRadius.Card))
+                    .background(TpColors.SurfaceCard)
+            )
+        }
 
-            if (heroImageUrls.size > 1) {
-                Spacer(modifier = Modifier.height(TpSpacing.Md))
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    repeat(heroImageUrls.size) { index ->
-                        val isSelected = pagerState.currentPage == index
-                        Box(
-                            modifier = Modifier
-                                .height(5.dp)
-                                .width(if (isSelected) 22.dp else 6.dp)
-                                .clip(CircleShape)
-                                .background(
-                                    if (isSelected) TpColors.PrimaryBronze else TpColors.Divider
-                                )
+        Spacer(modifier = Modifier.height(TpSpacing.Md))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            repeat(heroSlideResIds.size) { index ->
+                val isSelected = pagerState.currentPage == index
+                Box(
+                    modifier = Modifier
+                        .height(5.dp)
+                        .width(if (isSelected) 22.dp else 6.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (isSelected) TpColors.PrimaryBronze else TpColors.Divider
                         )
-                    }
-                }
+                )
             }
         }
 
