@@ -54,11 +54,18 @@ fun AdminPublicationFormScreen(
     onFinished: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val scrollState = rememberScrollState()
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(uiState.isFinished) {
         if (uiState.isFinished) {
             onFinished()
+        }
+    }
+
+    LaunchedEffect(uiState.generalError) {
+        if (!uiState.generalError.isNullOrBlank()) {
+            scrollState.animateScrollTo(0)
         }
     }
 
@@ -73,7 +80,7 @@ fun AdminPublicationFormScreen(
         modifier = modifier
             .fillMaxSize()
             .imePadding()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
             .padding(horizontal = TpSpacing.Xl, vertical = TpSpacing.Xl),
         verticalArrangement = Arrangement.spacedBy(TpSpacing.Lg)
     ) {
@@ -142,6 +149,14 @@ fun AdminPublicationFormScreen(
             minLines = 3,
             maxLines = 8
         )
+
+        val bottomErrorSummary = uiState.generalError ?: listOfNotNull(
+            uiState.titleError,
+            uiState.yearError,
+            uiState.externalLinkError
+        ).firstOrNull()?.let { "Periksa kembali isian yang ditandai merah: $it" }
+
+        AdminFormErrorBanner(message = bottomErrorSummary)
 
         Spacer(modifier = Modifier.height(TpSpacing.Sm))
 

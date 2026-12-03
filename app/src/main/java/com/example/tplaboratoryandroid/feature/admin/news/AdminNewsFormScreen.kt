@@ -61,6 +61,7 @@ fun AdminNewsFormScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val scrollState = rememberScrollState()
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     val mainImagePicker = rememberLauncherForActivityResult(
@@ -100,6 +101,12 @@ fun AdminNewsFormScreen(
         }
     }
 
+    LaunchedEffect(uiState.generalError) {
+        if (!uiState.generalError.isNullOrBlank()) {
+            scrollState.animateScrollTo(0)
+        }
+    }
+
     if (uiState.isLoadingInitial) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             LoadingIndicator(message = "Memuat data berita...")
@@ -117,7 +124,7 @@ fun AdminNewsFormScreen(
         modifier = modifier
             .fillMaxSize()
             .imePadding()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
             .padding(horizontal = TpSpacing.Xl, vertical = TpSpacing.Xl),
         verticalArrangement = Arrangement.spacedBy(TpSpacing.Lg)
     ) {
@@ -194,6 +201,15 @@ fun AdminNewsFormScreen(
                 maxLines = 10
             )
         }
+
+        val bottomErrorSummary = uiState.generalError ?: listOfNotNull(
+            uiState.titleError,
+            uiState.releaseDateError,
+            uiState.mainImageError,
+            uiState.supportingImagesError
+        ).firstOrNull()?.let { "Periksa kembali isian yang ditandai merah: $it" }
+
+        AdminFormErrorBanner(message = bottomErrorSummary)
 
         Spacer(modifier = Modifier.height(TpSpacing.Sm))
 

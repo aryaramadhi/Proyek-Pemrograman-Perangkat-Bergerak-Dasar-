@@ -66,6 +66,7 @@ fun AdminAchievementFormScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val scrollState = rememberScrollState()
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     val mainImagePicker = rememberLauncherForActivityResult(
@@ -115,6 +116,12 @@ fun AdminAchievementFormScreen(
         }
     }
 
+    LaunchedEffect(uiState.generalError) {
+        if (!uiState.generalError.isNullOrBlank()) {
+            scrollState.animateScrollTo(0)
+        }
+    }
+
     if (uiState.isLoadingInitial) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             LoadingIndicator(message = "Memuat data prestasi...")
@@ -133,7 +140,7 @@ fun AdminAchievementFormScreen(
         modifier = modifier
             .fillMaxSize()
             .imePadding()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
             .padding(horizontal = TpSpacing.Xl, vertical = TpSpacing.Xl),
         verticalArrangement = Arrangement.spacedBy(TpSpacing.Lg)
     ) {
@@ -235,6 +242,16 @@ fun AdminAchievementFormScreen(
                 maxLines = 10
             )
         }
+
+        val bottomErrorSummary = uiState.generalError ?: listOfNotNull(
+            uiState.titleError,
+            uiState.yearError,
+            uiState.mainImageError,
+            uiState.proofDocumentError,
+            uiState.supportingImagesError
+        ).firstOrNull()?.let { "Periksa kembali isian yang ditandai merah: $it" }
+
+        AdminFormErrorBanner(message = bottomErrorSummary)
 
         Spacer(modifier = Modifier.height(TpSpacing.Sm))
 
