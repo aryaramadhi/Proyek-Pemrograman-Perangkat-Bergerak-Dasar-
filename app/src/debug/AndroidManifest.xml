@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Android 17 (API 37+) restricts local subnet access (including emulator 10.0.2.2) unless granted. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
     <!-- Applies debug-only network security config without affecting release builds. -->
     <application
         android:networkSecurityConfig="@xml/network_security_config" />
