@@ -1,0 +1,386 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "8be765bdd386edfb1e8f82e2d825fdc3",
+    "entities": [
+      {
+        "tableName": "proyek_riset",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`proyek_id` INTEGER NOT NULL, `judul_penelitian_simulasi` TEXT NOT NULL, `penulis` TEXT, `deskripsi_singkat` TEXT NOT NULL, `dokumentasi_visual_utama` TEXT, `image_url` TEXT, `gambar_pendukung_1` TEXT, `supporting_image_1_url` TEXT, `gambar_pendukung_2` TEXT, `supporting_image_2_url` TEXT, `tanggal_mulai` TEXT, `tanggal_selesai` TEXT, `status_proyek` TEXT NOT NULL, `admin_id` INTEGER, `admin_name` TEXT, `created_at` TEXT, `updated_at` TEXT, PRIMARY KEY(`proyek_id`))",
+        "fields": [
+          {
+            "fieldPath": "proyekId",
+            "columnName": "proyek_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "judulPenelitianSimulasi",
+            "columnName": "judul_penelitian_simulasi",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "penulis",
+            "columnName": "penulis",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deskripsiSingkat",
+            "columnName": "deskripsi_singkat",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dokumentasiVisualUtama",
+            "columnName": "dokumentasi_visual_utama",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "imageUrl",
+            "columnName": "image_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "gambarPendukung1",
+            "columnName": "gambar_pendukung_1",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "supportingImage1Url",
+            "columnName": "supporting_image_1_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "gambarPendukung2",
+            "columnName": "gambar_pendukung_2",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "supportingImage2Url",
+            "columnName": "supporting_image_2_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tanggalMulai",
+            "columnName": "tanggal_mulai",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tanggalSelesai",
+            "columnName": "tanggal_selesai",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "statusProyek",
+            "columnName": "status_proyek",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "adminId",
+            "columnName": "admin_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "adminName",
+            "columnName": "admin_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "proyek_id"
+          ]
+        }
+      },
+      {
+        "tableName": "publikasi_hibah",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`publikasi_hibah_id` INTEGER NOT NULL, `jenis` TEXT, `judul_karya_hibah` TEXT NOT NULL, `penulis` TEXT, `nama_jurnal_skema` TEXT, `tahun` INTEGER, `deskripsi_pencapaian` TEXT, `tautan_eksternal` TEXT, `proyek_id` INTEGER, `admin_id` INTEGER, `created_at` TEXT, `updated_at` TEXT, PRIMARY KEY(`publikasi_hibah_id`))",
+        "fields": [
+          {
+            "fieldPath": "publikasiHibahId",
+            "columnName": "publikasi_hibah_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jenis",
+            "columnName": "jenis",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "judulKaryaHibah",
+            "columnName": "judul_karya_hibah",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "penulis",
+            "columnName": "penulis",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "namaJurnalSkema",
+            "columnName": "nama_jurnal_skema",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tahun",
+            "columnName": "tahun",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "deskripsiPencapaian",
+            "columnName": "deskripsi_pencapaian",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tautanEksternal",
+            "columnName": "tautan_eksternal",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "proyekId",
+            "columnName": "proyek_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "adminId",
+            "columnName": "admin_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "publikasi_hibah_id"
+          ]
+        }
+      },
+      {
+        "tableName": "berita_isu",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`berita_id` INTEGER NOT NULL, `judul_berita` TEXT NOT NULL, `penulis` TEXT, `tanggal_rilis` TEXT, `isi_artikel_ringkas` TEXT, `gambar_pendukung` TEXT, `image_url` TEXT, `gambar_pendukung_1` TEXT, `supporting_image_1_url` TEXT, `gambar_pendukung_2` TEXT, `supporting_image_2_url` TEXT, `topik_utama` TEXT, `admin_id` INTEGER, `admin_name` TEXT, `created_at` TEXT, `updated_at` TEXT, PRIMARY KEY(`berita_id`))",
+        "fields": [
+          {
+            "fieldPath": "beritaId",
+            "columnName": "berita_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "judulBerita",
+            "columnName": "judul_berita",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "penulis",
+            "columnName": "penulis",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tanggalRilis",
+            "columnName": "tanggal_rilis",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isiArtikelRingkas",
+            "columnName": "isi_artikel_ringkas",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "gambarPendukung",
+            "columnName": "gambar_pendukung",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "imageUrl",
+            "columnName": "image_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "gambarPendukung1",
+            "columnName": "gambar_pendukung_1",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "supportingImage1Url",
+            "columnName": "supporting_image_1_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "gambarPendukung2",
+            "columnName": "gambar_pendukung_2",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "supportingImage2Url",
+            "columnName": "supporting_image_2_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "topikUtama",
+            "columnName": "topik_utama",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "adminId",
+            "columnName": "admin_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "adminName",
+            "columnName": "admin_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "berita_id"
+          ]
+        }
+      },
+      {
+        "tableName": "prestasi_pencapaian",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`prestasi_id` INTEGER NOT NULL, `nama_prestasi` TEXT NOT NULL, `penulis` TEXT, `penyelenggara` TEXT, `tingkat` TEXT, `tahun_diperoleh` INTEGER, `deskripsi` TEXT, `gambar_utama` TEXT, `image_url` TEXT, `dokumentasi_bukti` TEXT, `document_url` TEXT, `gambar_pendukung_1` TEXT, `supporting_image_1_url` TEXT, `gambar_pendukung_2` TEXT, `supporting_image_2_url` TEXT, `proyek_id` INTEGER, `created_at` TEXT, `updated_at` TEXT, PRIMARY KEY(`prestasi_id`))",
+        "fields": [
+          {
+            "fieldPath": "prestasiId",
+            "columnName": "prestasi_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "namaPrestasi",
+            "columnName": "nama_prestasi",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "penulis",
+            "columnName": "penulis",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "penyelenggara",
+            "columnName": "penyelenggara",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tingkat",
+            "columnName": "tingkat",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tahunDiperoleh",
+            "columnName": "tahun_diperoleh",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "deskripsi",
+            "columnName": "deskripsi",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "gambarUtama",
+            "columnName": "gambar_utama",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "imageUrl",
+            "columnName": "image_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dokumentasiBukti",
+            "columnName": "dokumentasi_bukti",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "documentUrl",
+            "columnName": "document_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "gambarPendukung1",
+            "columnName": "gambar_pendukung_1",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "supportingImage1Url",
+            "columnName": "supporting_image_1_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "gambarPendukung2",
+            "columnName": "gambar_pendukung_2",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "supportingImage2Url",
+            "columnName": "supporting_image_2_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "proyekId",
+            "columnName": "proyek_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "prestasi_id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '8be765bdd386edfb1e8f82e2d825fdc3')"
+    ]
+  }
+}
